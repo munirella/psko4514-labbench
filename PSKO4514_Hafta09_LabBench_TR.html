@@ -73,6 +73,44 @@
   .callout b{color:#8A5A10}
   .foot{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
   .err{color:#A0310E;font-size:14px;margin-top:10px}
+  /* formulas */
+  #formulas{scroll-margin-top:72px}
+  .seg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .seg label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14px}
+  .seg label:has(input:checked){border-color:var(--deep);background:#E6F0F6}
+  .seg input{accent-color:var(--deep)}
+  .lo{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 16px;font-size:14px}
+  .lo[hidden]{display:none}
+  .lo b.t{display:block;color:var(--deep);margin-bottom:6px}
+  .lo ol{margin:0;padding-left:20px}
+  .lo li{margin:3px 0}
+  .fg{margin-top:18px}
+  .fg h4{font-size:13px;margin:0 0 6px;color:var(--ink);font-weight:400}
+  table.fx{border-collapse:collapse;width:100%;font-size:13.5px}
+  table.fx th{text-align:left;padding:6px 8px;font-size:11.5px;font-weight:600;color:var(--grey);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line)}
+  table.fx td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.fx td.cell{font-family:var(--mono);color:var(--grey);white-space:nowrap;width:4em}
+  table.fx td.hd{font-family:var(--mono);font-weight:700;white-space:nowrap;width:1%}
+  table.fx td.fo code{display:block;user-select:all;-webkit-user-select:all;word-break:break-all;white-space:pre-wrap;background:var(--panel);padding:5px 8px;color:var(--ink)}
+  table.fx td.cp{width:1%;white-space:nowrap;text-align:right}
+  .cpb{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:6px;border:1px solid var(--deep);background:var(--page);color:var(--deep);cursor:pointer;min-width:7.5em}
+  .cpb:hover{background:#E6F0F6}
+  .cpb.done{background:var(--okbg);border-color:var(--okline);color:var(--okink)}
+  .cpb:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .warn{border:2px solid var(--amber);background:var(--amber-soft);border-radius:8px;padding:14px 18px;margin:16px 0 4px;font-size:14px;color:#5A3B06}
+  .warn b.t{display:block;color:#8A5A10;font-size:15px;margin-bottom:4px}
+  .warn p{margin:0 0 10px}
+  table.mp{border-collapse:collapse;font-size:13.5px;background:var(--page);width:100%}
+  table.mp th{white-space:nowrap;text-align:left;padding:5px 9px;font-size:11.5px;font-weight:600;color:var(--grey);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid #F0D6A8}
+  table.mp td{padding:5px 9px;border-bottom:1px solid #F3E2C4}
+  table.mp td.l{font-family:var(--mono);font-weight:700;width:3em}
+  table.mp td.h{font-family:var(--mono);white-space:nowrap;width:1%}
+  .chk{margin-top:18px}
+  .fnote{font-size:13px;color:var(--grey);margin:6px 0 0}
+  .rule{font-size:14px;margin:0}
+  .paste{margin-top:18px}
+  .paste ul{margin:6px 0 0;padding-left:20px}
+  .paste li{margin:3px 0}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -116,8 +154,24 @@
     <button class="btn" id="dl" type="button">Excel dosyasını indir (.xlsx)</button>
   </div>
 
-  <div class="callout"><b>Sonraki adım Excel'de.</b> İndirdiğiniz dosyayı açın. İlk boş sütuna <code>rt_ms</code>, yanına <code>dahil</code> başlığını yazın ve kuralınızı formülle uygulayın; sonra yeni bir sayfada her katılımcının her koşuldaki ortalamasını <code>ÇOKEĞERORTALAMA</code> formülüyle alın (İngilizce Excel ve LibreOffice'te <code>AVERAGEIFS</code>). Ham CSV dosyalarına dokunmayın: teslimde oldukları gibi verilecekler.</div>
+  <div class="callout"><b>Sonraki adım Excel'de.</b> İndirdiğiniz dosyayı açın. İlk boş sütuna <code>rt_ms</code>, yanına <code>dahil</code> başlığını yazın ve kuralınızı formülle uygulayın; sonra yeni bir sayfada her katılımcının her koşuldaki ortalamasını <code>ÇOKEĞERORTALAMA</code> formülüyle alın (İngilizce Excel ve LibreOffice'te <code>AVERAGEIFS</code>). Ham CSV dosyalarına dokunmayın: teslimde oldukları gibi verilecekler. Dört görevin bütün formülleri aşağıda, <a href="#formulas">Formüller</a> bölümünde.</div>
 </section>
+<section id="formulas">
+  <h2>Formüller</h2>
+  <p class="lede">Dört sınıf görevinin bütün formülleri, kopyalanmaya hazır. Programınızı ve görevi seçin, <b>Kopyala</b>'ya basın, formülü formül çubuğuna yapıştırıp Enter'a basın.</p>
+  <div class="step">
+    <h3>Programınız</h3>
+    <div class="seg" id="fxProg"><label><input type="radio" name="fxp" value="0">İngilizce Excel</label><label><input type="radio" name="fxp" value="1" checked>Türkçe Excel</label><label><input type="radio" name="fxp" value="2">LibreOffice</label></div>
+    <div class="lo" id="fxLo" hidden><b class="t">LibreOffice: formül yapıştırmadan önce bir kez ayarlayın</b><ol><li><b>Tools → Options → LibreOffice Calc → Formula</b> penceresini açın (Mac'te: <b>LibreOffice → Preferences → LibreOffice Calc → Formula</b>).</li><li><b>Formula syntax: Excel A1.</b> Varsayılan Calc A1'de sayfa başvurusu <code>$veri.K2</code> diye yazılır; <code>veri!K:K</code> hata verir.</li><li><b>Use English function names:</b> işaretli.</li><li><b>Separators → Function:</b> <code>,</code> (virgül).</li><li>Arayüz ve yerel ayar: <b>Tools → Options → Language Settings → Languages</b> → User interface ve Locale setting: <b>English (USA)</b>.</li><li>OK'e basın; ayar açtığınız her dosyada geçerli kalır. LibreOffice'te formüller İngilizce Excel'dekilerle aynıdır.</li></ol></div>
+    <h3>Görev</h3>
+    <div class="seg" id="fxTask"><label><input type="radio" name="fxt" value="0" checked>Stroop</label><label><input type="radio" name="fxt" value="1">Posner</label><label><input type="radio" name="fxt" value="2">N-back</label><label><input type="radio" name="fxt" value="3">Görev değiştirme</label></div>
+    <div class="warn"><b class="t">Kopyalamadan önce: sütun harflerini kontrol edin</b><p>Bu formüller, bu sayfadan indirilen sınıf görevinin sütunlarına göre yazıldı. Kendi görevinizde bir sütun eklendiyse, çıkarıldıysa ya da adı değiştiyse harfler kayar ve formül hiç hata vermeden yanlış sütunun ortalamasını alabilir. Aşağıdaki tabloyu kendi veri sayfanızın 1. satırıyla sütun sütun karşılaştırın; tutmayan harfi formülde değiştirin. Tırnak içindeki koşul adları ("congruent" gibi) da koşul dosyanızdakiyle birebir aynı olmalı.</p><div id="fxMap"></div></div>
+    <div id="fxBody"></div>
+    <div class="lo chk"><b class="t">Yapıştırdıktan sonra: her formülü kontrol edin</b><ol><li>Formülün olduğu hücreye çift tıklayın. Excel (LibreOffice de) formülün kullandığı her sütunun çevresine renkli bir çerçeve çizer. Her çerçeve doğru başlığın üstünde olmalı: tepki süresinde rt_ms, doğrulukta key_resp.corr, koşulda sizin koşul sütununuz.</li><li>2. satırdaki değerlere bakın. Tepki süresi ortalamaları 200 ile 2000 ms arasında olmalı, çünkü kural yalnızca bu denemeleri tutuyor (kuralınızın sınırları farklıysa sizinkiler). Doğruluk, isabet ve yanlış alarm 0 ile 1 arasında olmalı. Tepki süresinde 0,9 ya da doğrulukta 700 gibi bir değer görüyorsanız formül yanlış sütunun ortalamasını alıyor.</li></ol></div>
+    <div class="callout paste"><b>Formülü yapıştırmak</b><ul><li>Hücreyi seçin, formül çubuğuna tıklayın (ya da hücreye çift tıklayın), Ctrl+V (Mac'te ⌘V) ile yapıştırıp Enter'a basın.</li><li>Formül hücrede metin olarak kalıyorsa hücrenin biçimi Metin'dir: Türkçe Excel <b>Hücreleri Biçimlendir → Genel</b> (İngilizce Excel: Format Cells → General), LibreOffice <b>Format → Clear Direct Formatting</b>. Sonra hücreye çift tıklayıp Enter'a basın.</li><li>Formül #AD? (İngilizce Excel'de #NAME?) veriyorsa yazımı programınıza uymuyor: yukarıda doğru programı seçin.</li></ul></div>
+  </div>
+</section>
+
 <p class="note foot">Bu sayfa tarayıcının içinde çalışan bir öğretim aracıdır; seçtiğiniz dosyalar hiçbir yere yüklenmez.</p>
 </div>
 <script>
@@ -413,6 +467,60 @@ const dz = $('drop');
 ['dragenter', 'dragover'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add('over'); }));
 ['dragleave', 'drop'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove('over'); }));
 dz.addEventListener('drop', e => { if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+
+/* ---------- formulas ---------- */
+(() => {
+const FX = [{"key": "stroop", "cols": "H key_resp.corr · I key_resp.rt → K rt_ms, L dahil", "map": [{"l": "A", "h": "participant", "r": "katılımcı kodu"}, {"l": "E", "h": "congruency", "r": "koşul: \"congruent\" / \"incongruent\""}, {"l": "H", "h": "key_resp.corr", "r": "doğru mu? (1 / 0)"}, {"l": "I", "h": "key_resp.rt", "r": "saniye cinsinden tepki süresi"}, {"l": "K", "h": "rt_ms", "r": "ms cinsinden tepki süresi (siz ekliyorsunuz)"}, {"l": "L", "h": "dahil", "r": "kurala uyan deneme (1 / 0; siz ekliyorsunuz)"}], "data": [{"cell": "K", "head": "rt_ms", "en": "=IF(I2=\"\",\"\",I2*1000)", "tr": "=EĞER(I2=\"\";\"\";I2*1000)"}, {"cell": "L", "head": "dahil", "en": "=IF(AND(H2=1,K2>=200,K2<=2000),1,0)", "tr": "=EĞER(VE(H2=1;K2>=200;K2<=2000);1;0)"}], "summary": [{"head": "rt_uyumlu", "en": "=AVERAGEIFS(veri!K:K,veri!A:A,A2,veri!E:E,\"congruent\",veri!L:L,1)", "tr": "=ÇOKEĞERORTALAMA(veri!K:K;veri!A:A;A2;veri!E:E;\"congruent\";veri!L:L;1)"}, {"head": "rt_uyumsuz", "en": "=AVERAGEIFS(veri!K:K,veri!A:A,A2,veri!E:E,\"incongruent\",veri!L:L,1)", "tr": "=ÇOKEĞERORTALAMA(veri!K:K;veri!A:A;A2;veri!E:E;\"incongruent\";veri!L:L;1)"}, {"head": "dogruluk_uyumlu", "en": "=AVERAGEIFS(veri!H:H,veri!A:A,A2,veri!E:E,\"congruent\")", "tr": "=ÇOKEĞERORTALAMA(veri!H:H;veri!A:A;A2;veri!E:E;\"congruent\")"}, {"head": "dogruluk_uyumsuz", "en": "=AVERAGEIFS(veri!H:H,veri!A:A,A2,veri!E:E,\"incongruent\")", "tr": "=ÇOKEĞERORTALAMA(veri!H:H;veri!A:A;A2;veri!E:E;\"incongruent\")"}, {"head": "genel_dogruluk", "en": "=AVERAGEIF(veri!A:A,A2,veri!H:H)", "tr": "=EĞERORTALAMA(veri!A:A;A2;veri!H:H)"}], "rule": "genel_dogruluk 0,70'in altındaysa katılımcı dışarıda kalır (sınıf verisinde: kodsuz_1). Sonra genel_dogruluk sütununu silin.", "last": "A1201", "uniq": {"en": "=UNIQUE(veri!A2:A1201)", "tr": "=BENZERSİZ(veri!A2:A1201)"}}, {"key": "posner", "cols": "C validity · I key_resp.corr · J key_resp.rt → L rt_ms, M dahil", "map": [{"l": "A", "h": "participant", "r": "katılımcı kodu"}, {"l": "C", "h": "validity", "r": "koşul: \"valid\" / \"neutral\" / \"invalid\" / \"catch\""}, {"l": "I", "h": "key_resp.corr", "r": "doğru mu? (1 / 0)"}, {"l": "J", "h": "key_resp.rt", "r": "saniye cinsinden tepki süresi"}, {"l": "L", "h": "rt_ms", "r": "ms cinsinden tepki süresi (siz ekliyorsunuz)"}, {"l": "M", "h": "dahil", "r": "kurala uyan deneme (1 / 0; siz ekliyorsunuz)"}], "data": [{"cell": "L", "head": "rt_ms", "en": "=IF(J2=\"\",\"\",J2*1000)", "tr": "=EĞER(J2=\"\";\"\";J2*1000)"}, {"cell": "M", "head": "dahil", "en": "=IF(AND(I2=1,L2>=200,L2<=2000),1,0)", "tr": "=EĞER(VE(I2=1;L2>=200;L2<=2000);1;0)"}], "summary": [{"head": "rt_gecerli", "en": "=AVERAGEIFS(veri!L:L,veri!A:A,A2,veri!C:C,\"valid\",veri!M:M,1)", "tr": "=ÇOKEĞERORTALAMA(veri!L:L;veri!A:A;A2;veri!C:C;\"valid\";veri!M:M;1)"}, {"head": "rt_notr", "en": "=AVERAGEIFS(veri!L:L,veri!A:A,A2,veri!C:C,\"neutral\",veri!M:M,1)", "tr": "=ÇOKEĞERORTALAMA(veri!L:L;veri!A:A;A2;veri!C:C;\"neutral\";veri!M:M;1)"}, {"head": "rt_gecersiz", "en": "=AVERAGEIFS(veri!L:L,veri!A:A,A2,veri!C:C,\"invalid\",veri!M:M,1)", "tr": "=ÇOKEĞERORTALAMA(veri!L:L;veri!A:A;A2;veri!C:C;\"invalid\";veri!M:M;1)"}, {"head": "yanlis_alarm", "en": "=1-AVERAGEIFS(veri!I:I,veri!A:A,A2,veri!C:C,\"catch\")", "tr": "=1-ÇOKEĞERORTALAMA(veri!I:I;veri!A:A;A2;veri!C:C;\"catch\")"}, {"head": "genel_dogruluk", "en": "=AVERAGEIF(veri!A:A,A2,veri!I:I)", "tr": "=EĞERORTALAMA(veri!A:A;A2;veri!I:I)"}], "rule": "genel_dogruluk 0,70'in altındaysa katılımcı dışarıda kalır (sınıf verisinde: kimse). Sonra genel_dogruluk sütununu silin.", "last": "A1441", "uniq": {"en": "=UNIQUE(veri!A2:A1441)", "tr": "=BENZERSİZ(veri!A2:A1441)"}}, {"key": "nback", "cols": "B load · F is_target · J key_resp.corr · K key_resp.rt → M rt_ms, N dahil", "map": [{"l": "A", "h": "participant", "r": "katılımcı kodu"}, {"l": "B", "h": "load", "r": "blok: 1 (1-back) / 2 (2-back)"}, {"l": "F", "h": "is_target", "r": "hedef mi? (1 / 0)"}, {"l": "J", "h": "key_resp.corr", "r": "doğru mu? (1 / 0)"}, {"l": "K", "h": "key_resp.rt", "r": "saniye cinsinden tepki süresi"}, {"l": "M", "h": "rt_ms", "r": "ms cinsinden tepki süresi (siz ekliyorsunuz)"}, {"l": "N", "h": "dahil", "r": "kurala uyan deneme (1 / 0; siz ekliyorsunuz)"}], "data": [{"cell": "M", "head": "rt_ms", "en": "=IF(K2=\"\",\"\",K2*1000)", "tr": "=EĞER(K2=\"\";\"\";K2*1000)"}, {"cell": "N", "head": "dahil", "en": "=IF(AND(J2=1,M2>=200,M2<=2000),1,0)", "tr": "=EĞER(VE(J2=1;M2>=200;M2<=2000);1;0)"}], "summary": [{"head": "isabet_1back", "en": "=AVERAGEIFS(veri!J:J,veri!A:A,A2,veri!B:B,1,veri!F:F,1)", "tr": "=ÇOKEĞERORTALAMA(veri!J:J;veri!A:A;A2;veri!B:B;1;veri!F:F;1)"}, {"head": "isabet_2back", "en": "=AVERAGEIFS(veri!J:J,veri!A:A,A2,veri!B:B,2,veri!F:F,1)", "tr": "=ÇOKEĞERORTALAMA(veri!J:J;veri!A:A;A2;veri!B:B;2;veri!F:F;1)"}, {"head": "yanlis_alarm_1back", "en": "=1-AVERAGEIFS(veri!J:J,veri!A:A,A2,veri!B:B,1,veri!F:F,0)", "tr": "=1-ÇOKEĞERORTALAMA(veri!J:J;veri!A:A;A2;veri!B:B;1;veri!F:F;0)"}, {"head": "yanlis_alarm_2back", "en": "=1-AVERAGEIFS(veri!J:J,veri!A:A,A2,veri!B:B,2,veri!F:F,0)", "tr": "=1-ÇOKEĞERORTALAMA(veri!J:J;veri!A:A;A2;veri!B:B;2;veri!F:F;0)"}, {"head": "rt_isabet_1back", "en": "=AVERAGEIFS(veri!M:M,veri!A:A,A2,veri!B:B,1,veri!F:F,1,veri!N:N,1)", "tr": "=ÇOKEĞERORTALAMA(veri!M:M;veri!A:A;A2;veri!B:B;1;veri!F:F;1;veri!N:N;1)"}, {"head": "rt_isabet_2back", "en": "=AVERAGEIFS(veri!M:M,veri!A:A,A2,veri!B:B,2,veri!F:F,1,veri!N:N,1)", "tr": "=ÇOKEĞERORTALAMA(veri!M:M;veri!A:A;A2;veri!B:B;2;veri!F:F;1;veri!N:N;1)"}], "rule": "isabet_1back 0,70'in altındaysa katılımcı dışarıda kalır (her blokta 12 hedef var: en az 9 isabet). 1-back kolay blok; onda isabet etmeyen kişi görevi yapmıyor. Sınıf verisinde: kimse.", "last": "A1281", "uniq": {"en": "=UNIQUE(veri!A2:A1281)", "tr": "=BENZERSİZ(veri!A2:A1281)"}}, {"key": "taskswitch", "cols": "C task · F trial_type · I key_resp.corr · J key_resp.rt → L rt_ms, M dahil", "map": [{"l": "A", "h": "participant", "r": "katılımcı kodu"}, {"l": "C", "h": "task", "r": "soru: \"parity\" / \"magnitude\""}, {"l": "F", "h": "trial_type", "r": "deneme türü: \"first\" / \"repeat\" / \"switch\""}, {"l": "I", "h": "key_resp.corr", "r": "doğru mu? (1 / 0)"}, {"l": "J", "h": "key_resp.rt", "r": "saniye cinsinden tepki süresi"}, {"l": "L", "h": "rt_ms", "r": "ms cinsinden tepki süresi (siz ekliyorsunuz)"}, {"l": "M", "h": "dahil", "r": "kurala uyan deneme (1 / 0; siz ekliyorsunuz)"}], "data": [{"cell": "L", "head": "rt_ms", "en": "=IF(J2=\"\",\"\",J2*1000)", "tr": "=EĞER(J2=\"\";\"\";J2*1000)"}, {"cell": "M", "head": "dahil", "en": "=IF(AND(I2=1,L2>=200,L2<=2000),1,0)", "tr": "=EĞER(VE(I2=1;L2>=200;L2<=2000);1;0)"}], "summary": [{"head": "rt_tekrar", "en": "=AVERAGEIFS(veri!L:L,veri!A:A,A2,veri!F:F,\"repeat\",veri!M:M,1)", "tr": "=ÇOKEĞERORTALAMA(veri!L:L;veri!A:A;A2;veri!F:F;\"repeat\";veri!M:M;1)"}, {"head": "rt_gecis", "en": "=AVERAGEIFS(veri!L:L,veri!A:A,A2,veri!F:F,\"switch\",veri!M:M,1)", "tr": "=ÇOKEĞERORTALAMA(veri!L:L;veri!A:A;A2;veri!F:F;\"switch\";veri!M:M;1)"}, {"head": "dogruluk_tekrar", "en": "=AVERAGEIFS(veri!I:I,veri!A:A,A2,veri!F:F,\"repeat\")", "tr": "=ÇOKEĞERORTALAMA(veri!I:I;veri!A:A;A2;veri!F:F;\"repeat\")"}, {"head": "dogruluk_gecis", "en": "=AVERAGEIFS(veri!I:I,veri!A:A,A2,veri!F:F,\"switch\")", "tr": "=ÇOKEĞERORTALAMA(veri!I:I;veri!A:A;A2;veri!F:F;\"switch\")"}, {"head": "rt_tekcift_tekrar", "en": "=AVERAGEIFS(veri!L:L,veri!A:A,A2,veri!C:C,\"parity\",veri!F:F,\"repeat\",veri!M:M,1)", "tr": "=ÇOKEĞERORTALAMA(veri!L:L;veri!A:A;A2;veri!C:C;\"parity\";veri!F:F;\"repeat\";veri!M:M;1)"}, {"head": "rt_tekcift_gecis", "en": "=AVERAGEIFS(veri!L:L,veri!A:A,A2,veri!C:C,\"parity\",veri!F:F,\"switch\",veri!M:M,1)", "tr": "=ÇOKEĞERORTALAMA(veri!L:L;veri!A:A;A2;veri!C:C;\"parity\";veri!F:F;\"switch\";veri!M:M;1)"}, {"head": "rt_buyukluk_tekrar", "en": "=AVERAGEIFS(veri!L:L,veri!A:A,A2,veri!C:C,\"magnitude\",veri!F:F,\"repeat\",veri!M:M,1)", "tr": "=ÇOKEĞERORTALAMA(veri!L:L;veri!A:A;A2;veri!C:C;\"magnitude\";veri!F:F;\"repeat\";veri!M:M;1)"}, {"head": "rt_buyukluk_gecis", "en": "=AVERAGEIFS(veri!L:L,veri!A:A,A2,veri!C:C,\"magnitude\",veri!F:F,\"switch\",veri!M:M,1)", "tr": "=ÇOKEĞERORTALAMA(veri!L:L;veri!A:A;A2;veri!C:C;\"magnitude\";veri!F:F;\"switch\";veri!M:M;1)"}, {"head": "genel_dogruluk", "en": "=AVERAGEIF(veri!A:A,A2,veri!I:I)", "tr": "=EĞERORTALAMA(veri!A:A;A2;veri!I:I)"}], "rule": "genel_dogruluk 0,70'in altındaysa katılımcı dışarıda kalır (sınıf verisinde: E9876). Sonra genel_dogruluk sütununu silin.", "last": "A1041", "uniq": {"en": "=UNIQUE(veri!A2:A1041)", "tr": "=BENZERSİZ(veri!A2:A1041)"}}];
+const T = {"map_th": ["Sütun", "Sınıf verisindeki başlık", "Ne tutuyor"], "progs": ["İngilizce Excel", "Türkçe Excel", "LibreOffice"], "default": 1, "th": ["Hücre", "Başlık", "Formül", ""], "copy": "Kopyala", "copied": "Kopyalandı", "copyfail": "Seçip kopyalayın", "colsnote": "Sütun harfleri, bu sayfadan varsayılan sütunlarla indirilen sınıf verisine göre. Kendi görevinizde her harfi başlıklara bakarak kontrol edin.", "rd": ["Data → Remove Duplicates", "Veri → Yinelenenleri Kaldır"], "lastnote": "{N} yerine kendi verinizin son satırını yazın.", "g_data": "<b>veri</b> sayfası · iki yeni sütun: başlık 1. satıra, formül 2. satıra; sonra hücrenin sağ alt köşesine çift tıklayın", "g_part": "<b>ozet</b> sayfası · A sütunu: her katılımcı bir satır", "g_sum": "<b>ozet</b> sayfası · başlık 1. satıra, formül 2. satıra; sonra aşağı kopyalayın", "g_rule": "Katılımcı kuralı (değer olarak yapıştırılan kopyada)", "part_x": "A1'e <code>participant</code> yazın. Excel 2021 ve 365: aşağıdaki formül A2'ye. Daha eski Excel: veri sayfasının A sütununu buraya kopyalayın, sonra <b>{RD}</b>.", "part_lo": "veri sayfasında A sütununu seçin → <b>Data → More Filters → Standard Filter</b>: participant = Not Empty; Options'ta <b>No duplications</b> ve <b>Copy results to</b> <code>$ozet.$A$1</code>."};
+const $f = id => document.getElementById(id);
+let prog = T.default, task = 0;
+try { const p = localStorage.getItem('lb9_prog'); if (p !== null && T.progs[+p]) prog = +p; } catch (e) {}
+document.querySelectorAll('#fxProg input').forEach(r => { r.checked = (+r.value === prog); r.onchange = () => { prog = +r.value; try { localStorage.setItem('lb9_prog', String(prog)); } catch (e) {} draw(); }; });
+document.querySelectorAll('#fxTask input').forEach(r => r.onchange = () => { task = +r.value; draw(); });
+const pick = f => prog === 1 ? f.tr : f.en;
+function copyText(s){
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s);
+  return new Promise((res, rej) => {
+    const ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); ok ? res() : rej();
+  });
+}
+function row(cell, head, f){
+  const s = pick(f);
+  return '<tr><td class="cell">' + esc(cell) + '</td><td class="hd">' + esc(head) + '</td><td class="fo"><code>' + esc(s) + '</code></td>'
+    + '<td class="cp"><button type="button" class="cpb" data-f="' + esc(s) + '">' + esc(T.copy) + '</button></td></tr>';
+}
+const thead = '<thead><tr>' + T.th.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead>';
+function draw(){
+  const k = FX[task];
+  $f('fxLo').hidden = prog !== 2;
+  $f('fxMap').innerHTML = '<table class="mp"><thead><tr>' + T.map_th.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>'
+    + k.map.map(m => '<tr><td class="l">' + esc(m.l) + '</td><td class="h">' + esc(m.h) + '</td><td>' + esc(m.r) + '</td></tr>').join('') + '</tbody></table>';
+  let h = '<div class="fg"><h4>' + T.g_data + '</h4><table class="fx">' + thead + '<tbody>'
+    + k.data.map(d => row(d.cell + '2', d.head, d)).join('') + '</tbody></table></div>';
+  h += '<div class="fg"><h4>' + T.g_part + '</h4>';
+  if (prog === 2) h += '<p class="rule">' + T.part_lo + '</p>';
+  else h += '<p class="rule">' + T.part_x.replace('{RD}', T.rd[prog]) + '</p><table class="fx">' + thead + '<tbody>' + row('A2', 'participant', k.uniq) + '</tbody></table><p class="fnote">' + esc(T.lastnote.replace('{N}', k.last)) + '</p>';
+  h += '</div>';
+  h += '<div class="fg"><h4>' + T.g_sum + '</h4><table class="fx">' + thead + '<tbody>'
+    + k.summary.map((m, i) => row(String.fromCharCode(66 + i) + '2', m.head, m)).join('') + '</tbody></table></div>';
+  h += '<div class="fg"><h4>' + T.g_rule + '</h4><p class="rule">' + esc(k.rule) + '</p></div>';
+  $f('fxBody').innerHTML = h;
+  $f('fxBody').querySelectorAll('.cpb').forEach(b => b.onclick = () => {
+    copyText(b.dataset.f).then(() => {
+      b.textContent = T.copied; b.classList.add('done');
+      setTimeout(() => { b.textContent = T.copy; b.classList.remove('done'); }, 1600);
+    }, () => {
+      b.textContent = T.copyfail;
+      const c = b.closest('tr').querySelector('code'); const r = document.createRange(); r.selectNodeContents(c);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    });
+  });
+}
+draw();
+})();
 </script>
 </body>
 </html>
